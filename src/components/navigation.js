@@ -57,24 +57,22 @@ export default function Navigation({ searchQuery, setSearchQuery }) {
 
   return (
     <>
-      {/* 🔴 LIVE TELEMETRY TICKER BAR */}
+      {/* Season data status */}
       <div className="bg-gradient-to-r from-red-950 via-zinc-950 to-red-950 border-b border-red-900/40 text-[11px] font-mono py-1.5 px-4 flex items-center justify-between overflow-hidden shadow-[0_0_15px_rgba(225,6,0,0.3)] select-none">
         <div className="flex items-center gap-2">
           <span className="flex h-2 w-2 relative">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600" />
           </span>
           <span className="text-red-500 font-bold uppercase tracking-widest">
-            LIVE TELEMETRY:
+            SEASON DATA:
           </span>
           <span className="text-zinc-300 hidden sm:inline tracking-wider">
-            2026 REGULATION CARS • 1,000 HP HYBRID POWER UNITS ONLINE
+            2026 SEASON • RESULTS THROUGH QATAR GP
           </span>
         </div>
         <div className="flex items-center gap-4 text-zinc-400">
-          <span className="hidden md:inline font-semibold">AIR: 28°C | TRACK: 42°C</span>
-          <span className="text-emerald-400 font-bold animate-pulse bg-emerald-950/40 border border-emerald-500/30 px-2 py-0.5 rounded text-[10px]">
-            DRS ENABLED
+          <span className="text-emerald-400 font-bold bg-emerald-950/40 border border-emerald-500/30 px-2 py-0.5 rounded text-[10px]">
+            NEXT: ABU DHABI · 04–06 DEC
           </span>
         </div>
       </div>

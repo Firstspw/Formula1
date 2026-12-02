@@ -6,6 +6,8 @@ import withAuth from "@/components/withAuth";
 const F1_2026_TEAMS_FULL = [
   {
     id: "mercedes",
+    position: 1,
+    points: 709,
     name: "Mercedes",
     logo: "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/mercedes/2026mercedeslogowhite.webp",
     carImage:
@@ -20,6 +22,8 @@ const F1_2026_TEAMS_FULL = [
   },
   {
     id: "ferrari",
+    position: 2,
+    points: 531,
     name: "Ferrari",
     logo: "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/ferrari/2026ferrarilogowhite.webp",
     carImage:
@@ -34,6 +38,8 @@ const F1_2026_TEAMS_FULL = [
   },
   {
     id: "mclaren",
+    position: 4,
+    points: 456,
     name: "McLaren",
     logo: "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/mclaren/2026mclarenlogowhite.webp",
     carImage:
@@ -48,6 +54,8 @@ const F1_2026_TEAMS_FULL = [
   },
   {
     id: "redbull",
+    position: 3,
+    points: 456,
     name: "Red Bull Racing",
     logo: "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/redbullracing/2026redbullracinglogowhite.webp",
     carImage:
@@ -62,6 +70,8 @@ const F1_2026_TEAMS_FULL = [
   },
   {
     id: "racingbulls",
+    position: 5,
+    points: 116,
     name: "Racing Bulls",
     logo: "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/racingbulls/2026racingbullslogowhite.webp",
     carImage:
@@ -76,6 +86,8 @@ const F1_2026_TEAMS_FULL = [
   },
   {
     id: "alpine",
+    position: 6,
+    points: 87,
     name: "Alpine",
     logo: "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/alpine/2026alpinelogowhite.webp",
     carImage:
@@ -90,6 +102,8 @@ const F1_2026_TEAMS_FULL = [
   },
   {
     id: "haas",
+    position: 7,
+    points: 31,
     name: "Haas F1 Team",
     logo: "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/haas/2026haaslogowhite.webp",
     carImage:
@@ -104,6 +118,8 @@ const F1_2026_TEAMS_FULL = [
   },
   {
     id: "audi",
+    position: 8,
+    points: 29,
     name: "Audi",
     logo: "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/audi/2026audilogowhite.webp",
     carImage:
@@ -118,6 +134,8 @@ const F1_2026_TEAMS_FULL = [
   },
   {
     id: "williams",
+    position: 9,
+    points: 16,
     name: "Williams",
     logo: "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/williams/2026williamslogowhite.webp",
     carImage:
@@ -132,6 +150,8 @@ const F1_2026_TEAMS_FULL = [
   },
   {
     id: "astonmartin",
+    position: 10,
+    points: 7,
     name: "Aston Martin",
     logo: "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/astonmartin/2026astonmartinlogowhite.webp",
     carImage:
@@ -146,6 +166,8 @@ const F1_2026_TEAMS_FULL = [
   },
   {
     id: "cadillac",
+    position: 11,
+    points: 0,
     name: "Cadillac",
     logo: "https://media.formula1.com/image/upload/c_lfill,w_48/q_auto/v1740000001/common/f1/2026/cadillac/2026cadillaclogowhite.webp",
     carImage:
@@ -185,7 +207,7 @@ function TeamsPage() {
             <div className="inline-flex items-center gap-2 bg-[#E10600]/10 border border-[#E10600]/40 px-4 py-1.5 rounded-full backdrop-blur-md shadow-[0_0_20px_rgba(225,6,0,0.25)]">
               <span className="w-2.5 h-2.5 rounded-full bg-[#E10600] animate-ping" />
               <span className="text-xs font-mono font-bold text-[#E10600] tracking-widest uppercase">
-                2026 CONSTRUCTORS GRID
+                2026 CONSTRUCTORS STANDINGS
               </span>
             </div>
             <h1 className="text-4xl sm:text-7xl font-black italic uppercase tracking-tighter mt-4 bg-gradient-to-r from-white via-zinc-200 to-zinc-500 bg-clip-text text-transparent">
@@ -194,6 +216,17 @@ function TeamsPage() {
                 TEAMS & CARS
               </span>
             </h1>
+            <p className="mt-3 text-xs font-mono text-zinc-500">
+              Standings through Qatar GP · Verified 02 Dec 2026 ·{" "}
+              <a
+                href="https://www.formula1.com/en/results/2026/team"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-zinc-300 underline underline-offset-2 hover:text-white"
+              >
+                Official F1 results
+              </a>
+            </p>
           </div>
 
           {/* Quick Stats Banner */}
@@ -229,7 +262,9 @@ function TeamsPage() {
 
         {/* Teams Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {F1_2026_TEAMS_FULL.map((team) => (
+          {[...F1_2026_TEAMS_FULL]
+            .sort((first, second) => first.position - second.position)
+            .map((team) => (
             <div
               key={team.id}
               className={`${team.cardBg} border ${team.borderColor} rounded-3xl p-6 sm:p-8 backdrop-blur-2xl flex flex-col justify-between relative overflow-hidden group hover:border-white/80 transition-all duration-500 shadow-[0_10px_30px_rgba(0,0,0,0.4)] hover:-translate-y-1.5`}
@@ -249,7 +284,7 @@ function TeamsPage() {
                 <div className="flex items-center justify-between gap-4 mb-6 relative z-10">
                   <div>
                     <span className="text-[10px] font-mono font-bold text-white/80 uppercase tracking-widest block mb-1">
-                      CONSTRUCTOR
+                      CONSTRUCTOR • P{team.position}
                     </span>
                     <h2 className="text-2xl sm:text-3xl font-black italic uppercase text-white tracking-wide leading-tight drop-shadow-md">
                       {team.name}
@@ -288,7 +323,7 @@ function TeamsPage() {
                     DRIVER LINEUP
                   </span>
                   <span className="text-[10px] font-mono text-white/70">
-                    2 SEATS
+                    {team.points} PTS
                   </span>
                 </div>
 
@@ -306,7 +341,7 @@ function TeamsPage() {
                         {drv.code}
                       </span>
                     </div>
-                  ))}
+                    ))}
                 </div>
               </div>
             </div>

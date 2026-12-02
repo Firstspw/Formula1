@@ -31,7 +31,7 @@ const DRIVER_IMAGES = {
 };
 
 // ข้อมูลสนามแข่ง F1 ฤดูกาล 2026
-const F1_2026_CALENDAR = [
+const LEGACY_F1_2026_CALENDAR = [
   {
     round: "ROUND 01",
     country: "Australia",
@@ -185,7 +185,7 @@ const F1_2026_CALENDAR = [
     round: "ROUND 07",
     country: "Spain",
     flag: "🇪🇸",
-    grandPrix: "Spanish Grand Prix 2026",
+    grandPrix: "Barcelona-Catalunya Grand Prix 2026",
     circuit: "Circuit de Barcelona-Catalunya",
     circuitImage: "https://media.formula1.com/image/upload/f_auto/q_auto:best/v1677244975/content/dam/fom-website/2018-redesign-assets/Circuit%20maps%2016x9/Spain_Circuit.png",
     date: "12 - 14 JUN",
@@ -509,6 +509,326 @@ const F1_2026_CALENDAR = [
   }
 ];
 
+const F1_DRIVER_DETAILS = {
+  ANT: { driver: "Kimi Antonelli", team: "Mercedes" },
+  RUS: { driver: "George Russell", team: "Mercedes" },
+  HAM: { driver: "Lewis Hamilton", team: "Ferrari" },
+  NOR: { driver: "Lando Norris", team: "McLaren" },
+  LEC: { driver: "Charles Leclerc", team: "Ferrari" },
+  VER: { driver: "Max Verstappen", team: "Red Bull" },
+  PIA: { driver: "Oscar Piastri", team: "McLaren" },
+  HAD: { driver: "Isack Hadjar", team: "Red Bull" },
+};
+
+const OFFICIAL_RACE_DETAILS = {
+  "Australian Grand Prix 2026": {
+    round: "ROUND 01",
+    date: "06 - 08 MAR",
+    raceDate: "2026-03-08",
+    raceStartUtc: "2026-03-08T04:00:00Z",
+    timeZone: "Australia/Melbourne",
+    podiumCodes: ["RUS", "ANT", "LEC"],
+    podiumTimes: ["1:23:06.801", "+2.974", "+15.519"],
+  },
+  "Chinese Grand Prix 2026": {
+    round: "ROUND 02",
+    date: "13 - 15 MAR",
+    raceDate: "2026-03-15",
+    raceStartUtc: "2026-03-15T07:00:00Z",
+    timeZone: "Asia/Shanghai",
+    podiumCodes: ["ANT", "RUS", "HAM"],
+    podiumTimes: ["1:33:15.607", "+5.515", "+25.267"],
+  },
+  "Japanese Grand Prix 2026": {
+    round: "ROUND 03",
+    date: "27 - 29 MAR",
+    raceDate: "2026-03-29",
+    raceStartUtc: "2026-03-29T05:00:00Z",
+    timeZone: "Asia/Tokyo",
+    podiumCodes: ["ANT", "PIA", "LEC"],
+    podiumTimes: ["1:28:03.403", "+13.722", "+15.270"],
+  },
+  "Miami Grand Prix 2026": {
+    round: "ROUND 04",
+    date: "01 - 03 MAY",
+    raceDate: "2026-05-03",
+    raceStartUtc: "2026-05-03T17:00:00Z",
+    timeZone: "America/New_York",
+    podiumCodes: ["ANT", "NOR", "PIA"],
+    podiumTimes: ["1:33:19.273", "+3.264", "+27.092"],
+  },
+  "Canadian Grand Prix 2026": {
+    round: "ROUND 05",
+    date: "22 - 24 MAY",
+    raceDate: "2026-05-24",
+    raceStartUtc: "2026-05-24T20:00:00Z",
+    timeZone: "America/Toronto",
+    podiumCodes: ["ANT", "HAM", "VER"],
+    podiumTimes: ["1:28:15.758", "+10.768", "+11.276"],
+  },
+  "Monaco Grand Prix 2026": {
+    round: "ROUND 06",
+    date: "05 - 07 JUN",
+    raceDate: "2026-06-07",
+    raceStartUtc: "2026-06-07T13:00:00Z",
+    timeZone: "Europe/Monaco",
+    podiumCodes: ["ANT", "HAM", "HAD"],
+    podiumTimes: ["2:23:31.243", "+6.271", "+23.394"],
+  },
+  "Barcelona-Catalunya Grand Prix 2026": {
+    round: "ROUND 07",
+    date: "12 - 14 JUN",
+    raceDate: "2026-06-14",
+    raceStartUtc: "2026-06-14T13:00:00Z",
+    timeZone: "Europe/Madrid",
+    podiumCodes: ["HAM", "RUS", "NOR"],
+    podiumTimes: ["1:32:28.105", "+19.561", "+23.719"],
+  },
+  "Austrian Grand Prix 2026": {
+    round: "ROUND 08",
+    date: "26 - 28 JUN",
+    raceDate: "2026-06-28",
+    raceStartUtc: "2026-06-28T13:00:00Z",
+    timeZone: "Europe/Vienna",
+    podiumCodes: ["RUS", "VER", "ANT"],
+    podiumTimes: ["1:26:37.979", "+1.611", "+1.986"],
+  },
+  "British Grand Prix 2026": {
+    round: "ROUND 09",
+    date: "03 - 05 JUL",
+    raceDate: "2026-07-05",
+    raceStartUtc: "2026-07-05T14:00:00Z",
+    timeZone: "Europe/London",
+    podiumCodes: ["LEC", "RUS", "HAM"],
+    podiumTimes: ["1:27:11.335", "+0.427", "+0.772"],
+  },
+  "Belgian Grand Prix 2026": {
+    round: "ROUND 10",
+    date: "17 - 19 JUL",
+    raceDate: "2026-07-19",
+    raceStartUtc: "2026-07-19T13:00:00Z",
+    timeZone: "Europe/Brussels",
+    podiumCodes: ["ANT", "LEC", "VER"],
+    podiumTimes: ["1:24:42.479", "+1.952", "+11.586"],
+  },
+  "Hungarian Grand Prix 2026": {
+    round: "ROUND 11",
+    date: "24 - 26 JUL",
+    raceDate: "2026-07-26",
+    raceStartUtc: "2026-07-26T13:00:00Z",
+    timeZone: "Europe/Budapest",
+    podiumCodes: ["NOR", "VER", "ANT"],
+    podiumTimes: ["1:39:56.180", "+15.080", "+18.728"],
+  },
+  "Dutch Grand Prix 2026": {
+    round: "ROUND 12",
+    date: "21 - 23 AUG",
+    raceDate: "2026-08-23",
+    raceStartUtc: "2026-08-23T13:00:00Z",
+    timeZone: "Europe/Amsterdam",
+    podiumCodes: ["NOR", "ANT", "RUS"],
+    podiumTimes: ["2:04:44.859", "+11.536", "+15.906"],
+  },
+  "Italian Grand Prix 2026": {
+    round: "ROUND 13",
+    date: "04 - 06 SEP",
+    raceDate: "2026-09-06",
+    raceStartUtc: "2026-09-06T13:00:00Z",
+    timeZone: "Europe/Rome",
+    podiumCodes: ["ANT", "RUS", "VER"],
+    podiumTimes: ["1:51:15.281", "+3.857", "+14.718"],
+  },
+  "Spanish Grand Prix 2026": {
+    round: "ROUND 14",
+    date: "11 - 13 SEP",
+    raceDate: "2026-09-13",
+    raceStartUtc: "2026-09-13T13:00:00Z",
+    timeZone: "Europe/Madrid",
+    country: "Spain",
+    grandPrix: "Spanish Grand Prix 2026",
+    circuit: "Madring",
+    circuitImage: "https://media.formula1.com/image/upload/c_fit,h_704/q_auto/v1740000001/common/f1/2026/track/2026trackmadringdetailed.webp",
+    length: "5.414 km",
+    turns: 22,
+    laps: 57,
+    lapRecord: "1:35.587 (George Russell)",
+    podiumCodes: ["ANT", "VER", "NOR"],
+    podiumTimes: ["1:34:23.754", "+4.351", "+5.089"],
+  },
+  "Azerbaijan Grand Prix 2026": {
+    round: "ROUND 15",
+    date: "24 - 26 SEP",
+    raceDate: "2026-09-26",
+    raceStartUtc: "2026-09-26T11:00:00Z",
+    timeZone: "Asia/Baku",
+    podiumCodes: ["RUS", "VER", "HAD"],
+    podiumTimes: ["1:38:02.143", "+0.196", "+10.704"],
+  },
+  "Bahrain Grand Prix in Malaysia 2026": {
+    round: "ROUND 16",
+    date: "02 - 04 OCT",
+    raceDate: "2026-10-04",
+    raceStartUtc: "2026-10-04T07:00:00Z",
+    timeZone: "Asia/Kuala_Lumpur",
+    country: "Bahrain in Malaysia",
+    circuit: "Sepang International Circuit",
+    circuitImage: "https://media.formula1.com/image/upload/c_fit,h_704/q_auto/v1740000001/common/f1/2026/track/2026trackkualalumpurdetailed.webp",
+    length: "5.543 km",
+    turns: 15,
+    laps: 56,
+    lapRecord: "1:34.080 (Sebastian Vettel)",
+    podiumCodes: ["VER", "ANT", "HAM"],
+    podiumTimes: ["1:47:14.808", "+2.307", "+4.919"],
+  },
+  "Singapore Grand Prix 2026": {
+    round: "ROUND 17",
+    date: "09 - 11 OCT",
+    raceDate: "2026-10-11",
+    raceStartUtc: "2026-10-11T12:00:00Z",
+    timeZone: "Asia/Singapore",
+    podiumCodes: ["VER", "LEC", "ANT"],
+    podiumTimes: ["1:42:00.785", "+7.335", "+24.573"],
+  },
+  "United States Grand Prix 2026": {
+    round: "ROUND 18",
+    date: "23 - 25 OCT",
+    raceDate: "2026-10-25",
+    raceStartUtc: "2026-10-25T20:00:00Z",
+    timeZone: "America/Chicago",
+    podiumCodes: ["ANT", "LEC", "VER"],
+    podiumTimes: ["1:35:16.650", "+13.078", "+17.485"],
+  },
+  "Mexico City Grand Prix 2026": {
+    round: "ROUND 19",
+    date: "30 OCT - 01 NOV",
+    raceDate: "2026-11-01",
+    raceStartUtc: "2026-11-01T20:00:00Z",
+    timeZone: "America/Mexico_City",
+    podiumCodes: ["VER", "HAM", "ANT"],
+    podiumTimes: ["2:20:28.772", "+0.799", "+4.006"],
+  },
+  "São Paulo Grand Prix 2026": {
+    round: "ROUND 20",
+    date: "06 - 08 NOV",
+    raceDate: "2026-11-08",
+    raceStartUtc: "2026-11-08T17:00:00Z",
+    timeZone: "America/Sao_Paulo",
+    podiumCodes: ["NOR", "VER", "HAD"],
+    podiumTimes: ["1:35:23.504", "+14.602", "+24.485"],
+  },
+  "Las Vegas Grand Prix 2026": {
+    round: "ROUND 21",
+    date: "19 - 21 NOV",
+    raceDate: "2026-11-21",
+    raceStartUtc: "2026-11-22T04:00:00Z",
+    timeZone: "America/Los_Angeles",
+    podiumCodes: ["VER", "NOR", "PIA"],
+    podiumTimes: ["1:27:39.624", "+0.639", "+1.529"],
+  },
+  "Qatar Grand Prix 2026": {
+    round: "ROUND 22",
+    date: "27 - 29 NOV",
+    raceDate: "2026-11-29",
+    raceStartUtc: "2026-11-29T16:00:00Z",
+    timeZone: "Asia/Qatar",
+    podiumCodes: ["ANT", "RUS", "PIA"],
+    podiumTimes: ["1:23:58.209", "+31.476", "+33.017"],
+  },
+  "Abu Dhabi Grand Prix 2026": {
+    round: "ROUND 23",
+    date: "04 - 06 DEC",
+    raceDate: "2026-12-06",
+    raceStartUtc: "2026-12-06T13:00:00Z",
+    timeZone: "Asia/Dubai",
+    podiumCodes: null,
+    podiumTimes: null,
+    lapRecord: "1:25.637 (Kevin Magnussen)",
+  },
+};
+
+const ADDITIONAL_F1_RACES = [
+  {
+    flag: "🇪🇸",
+    grandPrix: "Spanish Grand Prix 2026",
+    gallery: [],
+  },
+  {
+    flag: "🇧🇭",
+    grandPrix: "Bahrain Grand Prix in Malaysia 2026",
+    gallery: [],
+  },
+];
+
+const createOfficialPodium = (codes, times) =>
+  codes.map((code, index) => {
+    const driverInfo = F1_DRIVER_DETAILS[code];
+    if (!driverInfo) throw new Error(`Unknown driver code in official result: ${code}`);
+
+    return {
+      pos: ["1ST", "2ND", "3RD"][index],
+      code,
+      ...driverInfo,
+      time: times[index],
+      isWinner: index === 0,
+    };
+  });
+
+const F1_2026_CALENDAR = [...LEGACY_F1_2026_CALENDAR, ...ADDITIONAL_F1_RACES]
+  .map((race) => {
+    const official = OFFICIAL_RACE_DETAILS[race.grandPrix];
+    if (!official) throw new Error(`Missing official schedule for ${race.grandPrix}`);
+
+    const { podiumCodes, podiumTimes, ...schedule } = official;
+    return {
+      ...race,
+      ...schedule,
+      completed: Boolean(podiumCodes),
+      isCurrentUpcoming: false,
+      top3: podiumCodes ? createOfficialPodium(podiumCodes, podiumTimes) : null,
+    };
+  })
+  .sort((first, second) => first.raceStartUtc.localeCompare(second.raceStartUtc));
+
+const getDateKey = (date, timeZone) => {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  return `${values.year}-${values.month}-${values.day}`;
+};
+
+const getRaceTimeLabels = (race) => {
+  const start = new Date(race.raceStartUtc);
+  const localParts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: race.timeZone,
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZoneName: "short",
+  }).formatToParts(start);
+  const localTime = `${localParts.find(({ type }) => type === "hour").value}:${localParts.find(({ type }) => type === "minute").value} ${localParts.find(({ type }) => type === "timeZoneName").value}`;
+  const thaiTime = new Intl.DateTimeFormat("th-TH", {
+    timeZone: "Asia/Bangkok",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(start);
+  const dayOffset = Math.round(
+    (Date.parse(`${getDateKey(start, "Asia/Bangkok")}T00:00:00Z`) -
+      Date.parse(`${race.raceDate}T00:00:00Z`)) /
+      86400000,
+  );
+  const thaiDayLabel =
+    dayOffset > 0 ? ` (+${dayOffset} วัน / เวลาไทย)` : " (เวลาไทย)";
+
+  return { localTime, thaiTime: `${thaiTime} น.${thaiDayLabel}` };
+};
+
+const isRaceOver = (race, now) =>
+  now === null ? Boolean(race.top3) : getDateKey(new Date(now), race.timeZone) > race.raceDate;
+
 // F1 Team Styling & Neon Color Config
 const getTeamStyling = (team) => {
   switch (team) {
@@ -596,7 +916,7 @@ function F1Intro({ onComplete }) {
   const [isFadingOut, setIsFadingOut] = useState(false);
   const videoRef = useRef(null);
 
-  const VIDEO_SRC = "/videos/f1-intro.mp4"; 
+  const VIDEO_SRC = "/videos/f1-intro.mp4";
 
   useEffect(() => {
     if (videoRef.current) {
@@ -729,7 +1049,7 @@ export default function F1CalendarApp() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState("ALL");
   const [selectedCircuit, setSelectedCircuit] = useState(null);
-  const [timeLeft, setTimeLeft] = useState({ days: 8, hours: 14, mins: 22, secs: 45 });
+  const [now, setNow] = useState(null);
 
   useEffect(() => {
     const hasSeenIntro = sessionStorage.getItem("f1_intro_seen");
@@ -748,16 +1068,31 @@ export default function F1CalendarApp() {
   };
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev.secs > 0) return { ...prev, secs: prev.secs - 1 };
-        return { ...prev, secs: 59, mins: prev.mins > 0 ? prev.mins - 1 : 59 };
-      });
-    }, 1000);
+    setNow(Date.now());
+    const timer = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(timer);
   }, []);
 
-  const currentRace = F1_2026_CALENDAR.find((r) => r.isCurrentUpcoming);
+  const currentRace =
+    now === null
+      ? F1_2026_CALENDAR.find((race) => !race.top3)
+      : F1_2026_CALENDAR.find((race) => !isRaceOver(race, now));
+  const currentRaceHasStarted =
+    currentRace !== undefined && now !== null && Date.parse(currentRace.raceStartUtc) <= now;
+  const countdownSeconds =
+    currentRace && now !== null
+      ? Math.max(0, Math.floor((Date.parse(currentRace.raceStartUtc) - now) / 1000))
+      : null;
+  const timeLeft =
+    countdownSeconds === null
+      ? null
+      : {
+          days: Math.floor(countdownSeconds / 86400),
+          hours: Math.floor((countdownSeconds % 86400) / 3600),
+          mins: Math.floor((countdownSeconds % 3600) / 60),
+          secs: countdownSeconds % 60,
+        };
+  const currentRaceTimes = currentRace ? getRaceTimeLabels(currentRace) : null;
 
   const filteredSchedule = F1_2026_CALENDAR.filter((race) => {
     const matchesSearch =
@@ -765,19 +1100,23 @@ export default function F1CalendarApp() {
       race.grandPrix.toLowerCase().includes(searchQuery.toLowerCase()) ||
       race.circuit.toLowerCase().includes(searchQuery.toLowerCase());
 
-    if (activeFilter === "COMPLETED") return matchesSearch && race.completed;
-    if (activeFilter === "UPCOMING") return matchesSearch && !race.completed;
+    if (activeFilter === "COMPLETED") return matchesSearch && isRaceOver(race, now);
+    if (activeFilter === "UPCOMING") {
+      const hasNotStarted =
+        now === null ? !race.top3 : Date.parse(race.raceStartUtc) > now;
+      return matchesSearch && hasNotStarted;
+    }
     return matchesSearch;
   });
 
   return (
     <div className="relative min-h-screen bg-[#070709] text-white font-sans selection:bg-[#E10600] selection:text-white overflow-x-hidden">
-      
+
       {/* 🏁 F1 VIDEO INTRO OVERLAY */}
       {showIntro && <F1Intro onComplete={handleIntroComplete} />}
 
       {/* BACKGROUND FX */}
-      <div 
+      <div
         className="fixed inset-0 z-0 opacity-20 pointer-events-none"
         style={{
           backgroundImage: `
@@ -788,7 +1127,7 @@ export default function F1CalendarApp() {
           backgroundSize: "100% 100%, 40px 40px, 40px 40px"
         }}
       />
-      
+
       <div className="fixed top-[-10%] left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#E10600]/15 blur-[140px] pointer-events-none z-0 rounded-full" />
 
       <div className="relative z-10">
@@ -797,7 +1136,7 @@ export default function F1CalendarApp() {
         <Navigation searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
 
         <main className="max-w-7xl mx-auto py-8 px-4 sm:px-6">
-          
+
           {/* HEADER SECTION */}
           <header className="mb-10 text-center sm:text-left relative">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
@@ -822,27 +1161,35 @@ export default function F1CalendarApp() {
               F1 SCHEDULE <span className="text-[#E10600] drop-shadow-[0_0_25px_rgba(225,6,0,0.8)]">2026</span>
             </h1>
             <p className="text-zinc-400 text-xs sm:text-sm max-w-2xl font-mono mt-2 flex items-center gap-2">
-              <span className="text-[#E10600]">///</span> LIVE RACE CALENDAR, PODIUM TELEMETRY DATA & OFFICIAL DRIVER PORTRAITS
+              <span className="text-[#E10600]">///</span> OFFICIAL RACE CALENDAR, PODIUM RESULTS & CIRCUIT DATA • LOCALIZED SESSION TIMES
             </p>
+            <a
+              href="https://www.formula1.com/en/racing/2026"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-block mt-2 text-[10px] font-mono text-zinc-500 hover:text-white underline underline-offset-2"
+            >
+              อ้างอิงปฏิทิน F1 อย่างเป็นทางการ • ตรวจข้อมูลล่าสุด 2 ธ.ค. 2026
+            </a>
           </header>
 
           {/* NEXT RACE BANNER */}
           {currentRace && (
             <section className="relative group bg-gradient-to-br from-zinc-900/90 via-zinc-950/95 to-black border-2 border-[#E10600] p-6 sm:p-8 rounded-3xl shadow-[0_0_40px_rgba(225,6,0,0.25)] mb-12 backdrop-blur-xl overflow-hidden">
-              <div 
+              <div
                 className="absolute inset-0 opacity-10 pointer-events-none"
                 style={{
                   backgroundImage: "repeating-linear-gradient(-45deg, #E10600, #E10600 2px, transparent 2px, transparent 10px)"
                 }}
               />
-              
+
               <div className="relative z-10 flex flex-col lg:flex-row justify-between items-stretch gap-8">
                 <div className="flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-3 mb-4">
                       <span className="bg-[#E10600] text-white text-[10px] font-mono font-black tracking-widest px-3 py-1 rounded-sm uppercase inline-flex items-center gap-1.5 shadow-[0_0_15px_#E10600]">
                         <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-                        NEXT RACE TRANSMISSION
+                        {currentRaceHasStarted ? "RACE IN PROGRESS" : "NEXT RACE TRANSMISSION"}
                       </span>
                       <span className="text-xs font-mono text-zinc-400 bg-zinc-900 px-3 py-1 rounded-md border border-zinc-800">
                         {currentRace.round}
@@ -862,18 +1209,21 @@ export default function F1CalendarApp() {
                   <div className="mt-6 pt-6 border-t border-zinc-800/80">
                     <p className="text-[10px] font-mono font-bold text-zinc-400 uppercase tracking-widest mb-2 flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#E10600]" />
-                      LIGHTS OUT COUNTDOWN (MONZA GP)
+                      LIGHTS OUT COUNTDOWN
                     </p>
+                    {currentRaceHasStarted && (
+                      <p className="text-xs font-mono text-amber-400 mb-2">การแข่งขันเริ่มแล้ว</p>
+                    )}
                     <div className="grid grid-cols-4 gap-2 sm:gap-4 font-mono max-w-md">
                       {[
-                        { label: "DAYS", val: timeLeft.days },
-                        { label: "HRS", val: timeLeft.hours },
-                        { label: "MINS", val: timeLeft.mins },
-                        { label: "SECS", val: timeLeft.secs }
+                        { label: "DAYS", val: timeLeft?.days },
+                        { label: "HRS", val: timeLeft?.hours },
+                        { label: "MINS", val: timeLeft?.mins },
+                        { label: "SECS", val: timeLeft?.secs }
                       ].map((t, idx) => (
                         <div key={idx} className="bg-zinc-900/90 border border-zinc-800 p-2 sm:p-3 rounded-xl text-center shadow-inner">
                           <span className="text-xl sm:text-3xl font-black text-white block tracking-tighter">
-                            {String(t.val).padStart(2, "0")}
+                            {String(t.val ?? "--").padStart(2, "0")}
                           </span>
                           <span className="text-[9px] text-zinc-500 font-bold block">{t.label}</span>
                         </div>
@@ -883,26 +1233,26 @@ export default function F1CalendarApp() {
                 </div>
 
                 <div className="flex flex-col justify-between items-center lg:items-end gap-4">
-                  <div 
+                  <div
                     onClick={() => setSelectedCircuit(currentRace)}
                     className="cursor-pointer w-full sm:w-72 h-48 bg-gradient-to-b from-zinc-950 to-zinc-900 rounded-2xl p-4 border border-zinc-800/90 flex items-center justify-center relative shadow-2xl group-hover:border-[#E10600]/60 transition-colors"
                   >
                     <div className="absolute top-3 left-3 text-[9px] font-mono text-zinc-500 uppercase">CIRCUIT TELEMETRY (CLICK)</div>
-                    <img 
-                      src={currentRace.circuitImage} 
-                      alt={currentRace.circuit} 
-                      className="max-h-full max-w-full object-contain invert opacity-95 group-hover:scale-105 transition-transform duration-500" 
+                    <img
+                      src={currentRace.circuitImage}
+                      alt={currentRace.circuit}
+                      className="max-h-full max-w-full object-contain invert opacity-95 group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
 
                   <div className="w-full flex gap-3 font-mono text-xs">
                     <div className="flex-1 bg-zinc-950/90 p-3 rounded-xl border border-zinc-800/90 shadow-inner">
                       <span className="text-zinc-500 block text-[10px] uppercase font-bold">เวลาไทย (TH)</span>
-                      <span className="text-[#E10600] font-black text-sm">{currentRace.thaiTime}</span>
+                      <span className="text-[#E10600] font-black text-sm">{currentRaceTimes.thaiTime}</span>
                     </div>
                     <div className="flex-1 bg-zinc-950/90 p-3 rounded-xl border border-zinc-800/90 shadow-inner">
                       <span className="text-zinc-500 block text-[10px] uppercase font-bold">เวลาสนาม (LOCAL)</span>
-                      <span className="text-zinc-200 font-bold text-sm">{currentRace.localTime}</span>
+                      <span className="text-zinc-200 font-bold text-sm">{currentRaceTimes.localTime}</span>
                     </div>
                   </div>
                 </div>
@@ -941,14 +1291,18 @@ export default function F1CalendarApp() {
               const p2 = race.top3?.find((d) => d.pos === "2ND");
               const p3 = race.top3?.find((d) => d.pos === "3RD");
               const podiumOrdered = [p2, p1, p3].filter(Boolean);
+              const raceIsOver = isRaceOver(race, now);
+              const raceIsCurrent = currentRace && currentRace.round === race.round;
+              const raceHasStarted = now !== null && Date.parse(race.raceStartUtc) <= now;
+              const raceTimes = getRaceTimeLabels(race);
 
               return (
                 <div
                   key={race.round}
                   className={`group relative bg-zinc-900/60 border rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1.5 backdrop-blur-md flex flex-col justify-between overflow-hidden ${
-                    race.isCurrentUpcoming
+                    raceIsCurrent
                       ? "border-[#E10600] shadow-[0_0_35px_rgba(225,6,0,0.3)] bg-gradient-to-b from-red-950/20 to-zinc-900/80"
-                      : race.completed
+                      : raceIsOver
                       ? "border-zinc-800/80 hover:border-zinc-600"
                       : "border-zinc-800/40 opacity-75 hover:opacity-100 hover:border-zinc-700"
                   }`}
@@ -958,9 +1312,14 @@ export default function F1CalendarApp() {
                   <div>
                     <div className="flex justify-between items-center mb-3 font-mono">
                       <span className="text-xs font-black text-[#E10600] tracking-wider flex items-center gap-1">
-                        {race.completed && <span className="text-emerald-400 text-[10px]">✓ FINISHED</span>}
-                        {race.isCurrentUpcoming && <span className="text-amber-400 text-[10px] animate-pulse">● LIVE NEXT</span>}
-                        {!race.completed && !race.isCurrentUpcoming && race.round}
+                        {raceIsOver && race.top3 && <span className="text-emerald-400 text-[10px]">✓ FINISHED</span>}
+                        {raceIsOver && !race.top3 && <span className="text-amber-400 text-[10px]">RESULTS PENDING</span>}
+                        {raceIsCurrent && (
+                          <span className="text-amber-400 text-[10px] animate-pulse">
+                            ● {raceHasStarted ? "LIVE NOW" : "LIVE NEXT"}
+                          </span>
+                        )}
+                        {!raceIsOver && !raceIsCurrent && race.round}
                       </span>
                       <span className="text-xs bg-zinc-950 text-zinc-400 px-3 py-1 rounded-full border border-zinc-800">
                         {race.date}
@@ -976,7 +1335,7 @@ export default function F1CalendarApp() {
                     <p className="text-xs font-bold text-zinc-300 uppercase mb-4 line-clamp-1 tracking-wider">{race.grandPrix}</p>
 
                     {/* CLICKABLE TRACK CONTAINER */}
-                    <div 
+                    <div
                       onClick={() => setSelectedCircuit(race)}
                       className="cursor-pointer h-28 w-full bg-zinc-950/90 rounded-2xl border border-zinc-800/80 flex items-center justify-center p-3 mb-3 relative overflow-hidden group/track hover:border-[#E10600]/80 transition-all shadow-inner"
                     >
@@ -1003,17 +1362,17 @@ export default function F1CalendarApp() {
                     <div className="space-y-1.5 bg-zinc-950/80 p-3 rounded-xl border border-zinc-800/60 text-xs font-mono mb-4 shadow-inner">
                       <div className="flex justify-between items-center">
                         <span className="text-zinc-500">เวลาไทย (TH):</span>
-                        <span className="font-bold text-[#E10600]">{race.thaiTime}</span>
+                        <span className="font-bold text-[#E10600]">{raceTimes.thaiTime}</span>
                       </div>
                       <div className="flex justify-between items-center">
                         <span className="text-zinc-500">เวลาสนาม (LOCAL):</span>
-                        <span className="text-zinc-300">{race.localTime}</span>
+                        <span className="text-zinc-300">{raceTimes.localTime}</span>
                       </div>
                     </div>
                   </div>
 
                   {/* 3D PODIUM STANDINGS */}
-                  {race.completed && race.top3 && (
+                  {raceIsOver && race.top3 && (
                     <div className="pt-3 border-t border-zinc-800/80">
                       <div className="flex justify-between items-center mb-3">
                         <p className="text-[10px] font-mono text-zinc-400 font-bold uppercase tracking-wider flex items-center gap-1">
@@ -1089,7 +1448,7 @@ export default function F1CalendarApp() {
       {/* 🏁 CIRCUIT MODAL DETAILS & GALLERY */}
       {selectedCircuit && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-xl animate-in fade-in duration-200">
-          <div 
+          <div
             className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-zinc-950 border-2 border-[#E10600] rounded-3xl p-6 sm:p-8 shadow-[0_0_50px_rgba(225,6,0,0.4)]"
             onClick={(e) => e.stopPropagation()}
           >

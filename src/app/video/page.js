@@ -6,59 +6,59 @@ import withAuth from "@/components/withAuth";
 
 const F1_OFFICIAL_VIDEOS = [
   {
-    title: "Race Highlights | 2026 Dutch Grand Prix",
-    category: "RACE HIGHLIGHTS",
-    duration: "07:59",
-    date: "AUG 23, 2026",
-    thumbnail: "https://ssl.gstatic.com/onebox/media/sports/videos/vita/uxdeYAjxdK9XmHOV_768x432.jpg",
-    url: "https://www.formula1.com/en/video/race-highlights-2026-dutch-grand-prix.1874330787952311699",
-    description: "Watch highlights from the 2026 Formula 1 Dutch Grand Prix at Zandvoort."
-  },
-  {
-    title: "Jolyon Palmer's Analysis: Home hero exits early",
+    title: "Jolyon Palmer's Analysis - Russell's Qatar GP to forget",
     category: "ANALYSIS",
-    duration: "20:15",
-    date: "AUG 25, 2026",
-    thumbnail: "https://media.formula1.com/image/upload/f_auto/q_auto/v1677244975/content/dam/fom-website/manual/Misc/2026/Zandvoort/PalmerZandvoort.png",
-    url: "https://www.formula1.com/en/video",
-    description: "F1TV analyst Jolyon Palmer looks at Zandvoort where Lando Norris continued his streak."
+    duration: "19:01",
+    date: "DEC 01, 2026",
+    thumbnail:
+      "https://d2n9h2wits23hf.cloudfront.net/image/v1/static/6057949432001/05b1598b-0abc-490f-be46-3b84d2512ec9/599b91ca-00ae-4e1b-b0ed-7f3ca41577ef/864x486/match/image.jpg",
+    url: "https://www.formula1.com/en/video/jolyon-palmer-s-analysis-russell-s-qatar-gp-to-forget.1883389269322805654",
+    description:
+      "Former F1 driver and F1TV analyst Jolyon Palmer looks at the lap 1 incident between Arvid Lindblad and Liam Lawson, and the problems the resultant debris caused for George Russell.",
   },
   {
-    title: "Top 10 Onboard Moments: 2026 Dutch GP",
+    title: "Top 10 Onboard Moments: 2026 Qatar Grand Prix",
     category: "ONBOARD",
-    duration: "08:51",
-    date: "AUG 25, 2026",
-    thumbnail: "https://ssl.gstatic.com/onebox/media/sports/videos/vita/0GF2y8meWHAaIDml_768x432.jpg",
-    url: "https://www.formula1.com/en/video",
-    description: "The best onboard action from Zandvoort circuit."
+    duration: "08:05",
+    date: "DEC 01, 2026",
+    thumbnail:
+      "https://d2n9h2wits23hf.cloudfront.net/image/v1/static/6057949432001/01c02ee9-8ecb-46f5-b7d3-19871806ee34/d068c9d6-7859-47ae-b222-990cab09fdeb/864x486/match/image.jpg",
+    url: "https://www.formula1.com/en/video/top-10-onboard-moments-2026-qatar-grand-prix.1883372948951726346",
+    description:
+      "The best onboard action from the penultimate race of the 2026 season at the Qatar Grand Prix.",
   },
   {
-    title: "Radio Rewind: 2026 Dutch Grand Prix",
+    title: "Radio Rewind: 2026 Qatar Grand Prix",
     category: "RADIO REWIND",
-    duration: "17:56",
-    date: "AUG 24, 2026",
-    thumbnail: "https://ssl.gstatic.com/onebox/media/sports/videos/vita/gGZLVR4bJyzX7pNf_768x432.jpg",
-    url: "https://www.formula1.com/en/video",
-    description: "Tune in to the driver airwaves as they battle it out at Zandvoort."
+    duration: "16:55",
+    date: "NOV 30, 2026",
+    thumbnail:
+      "https://d2n9h2wits23hf.cloudfront.net/image/v1/static/6057949432001/38cc8363-9963-4f76-a4bc-4dd695d1d0ec/42830ad2-ee42-45f7-a757-56e143e7cf5d/864x486/match/image.jpg",
+    url: "https://www.formula1.com/en/video/radio-rewind-2026-qatar-grand-prix.1883305289081755542",
+    description:
+      "Listen to the drivers' radio messages as they battle it out in the 2026 Qatar Grand Prix.",
   },
   {
-    title: "Race Highlights | 2026 British Grand Prix",
+    title: "Race Highlights: 2026 Qatar Grand Prix",
     category: "RACE HIGHLIGHTS",
-    duration: "08:12",
-    date: "JUL 05, 2026",
-    thumbnail: "https://ssl.gstatic.com/onebox/media/sports/videos/vita/0GF2y8meWHAaIDml_768x432.jpg",
-    url: "https://www.formula1.com/en/video/race-highlights-2026-british-grand-prix.1869893362466065062",
-    description: "Recap all the action at Silverstone as Charles Leclerc claims victory."
+    duration: "08:03",
+    date: "NOV 29, 2026",
+    thumbnail:
+      "https://d2n9h2wits23hf.cloudfront.net/image/v1/static/6057949432001/6f37e125-017b-43a6-a356-9abd0696dadf/1a6579e8-9316-4d55-bfd8-f7d5696a01e6/864x486/match/image.jpg",
+    url: "https://www.formula1.com/en/video/race-highlights-2026-qatar-grand-prix.1883218469569431866",
+    description: "Watch highlights from the 2026 Formula 1 Qatar Grand Prix.",
   },
   {
-    title: "Race Highlights | 2026 Monaco Grand Prix",
-    category: "RACE HIGHLIGHTS",
-    duration: "07:45",
-    date: "JUN 07, 2026",
-    thumbnail: "https://ssl.gstatic.com/onebox/media/sports/videos/vita/gGZLVR4bJyzX7pNf_768x432.jpg",
-    url: "https://www.formula1.com/en/video/Race-Highlights-2026-Monaco-Grand-Prix.1867355748376897082",
-    description: "Action-packed streets of Monte Carlo with Kimi Antonelli dominating."
-  }
+    title: "Qualifying Highlights: 2026 Qatar Grand Prix",
+    category: "QUALIFYING HIGHLIGHTS",
+    duration: "08:08",
+    date: "NOV 28, 2026",
+    thumbnail:
+      "https://d2n9h2wits23hf.cloudfront.net/image/v1/static/6057949432001/871efbb3-df43-498c-b62e-b6062ae0969d/ffc93beb-2bb4-4199-9d3f-91806e2fe140/864x486/match/image.jpg",
+    url: "https://www.formula1.com/en/video/qualifying-highlights-2026-qatar-grand-prix.1883133057399604052",
+    description:
+      "Watch highlights from qualifying ahead of the 2026 Formula 1 Qatar Grand Prix.",
+  },
 ];
 
 function VideoPage() {
@@ -70,7 +70,9 @@ function VideoPage() {
     ? F1_OFFICIAL_VIDEOS 
     : F1_OFFICIAL_VIDEOS.filter((v) => v.category === selectedCategory);
 
-  const featuredVideo = F1_OFFICIAL_VIDEOS[0];
+  const featuredVideo = F1_OFFICIAL_VIDEOS.find(
+    (video) => video.category === "RACE HIGHLIGHTS",
+  );
 
   return (
     <div className="relative min-h-screen bg-black text-white font-sans selection:bg-[#E10600] selection:text-white overflow-hidden">
@@ -102,6 +104,17 @@ function VideoPage() {
             <p className="text-zinc-400 text-sm max-w-2xl mt-3 leading-relaxed">
               รับชมวิดีโอไฮไลท์การแข่งขันย้อนหลัง บทวิเคราะห์เจาะลึก วิทยุสื่อสารนักแข่ง และ Onboard จากสนาม F1 2026
             </p>
+            <p className="mt-3 text-xs font-mono text-zinc-500">
+              อัปเดตจาก Formula1.com · ตรวจสอบ 02 ธ.ค. 2026 ·{" "}
+              <a
+                href="https://www.formula1.com/en/video"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-zinc-300 underline underline-offset-2 hover:text-white"
+              >
+                ดูวิดีโอต้นฉบับ
+              </a>
+            </p>
           </div>
 
           {/* Quick Counter Card */}
@@ -112,8 +125,8 @@ function VideoPage() {
             </div>
             <div className="w-px h-8 bg-zinc-800" />
             <div>
-              <p className="text-[10px] font-mono uppercase text-zinc-500">Quality</p>
-              <p className="text-2xl font-black font-mono text-[#E10600]">4K / 60FPS</p>
+              <p className="text-[10px] font-mono uppercase text-zinc-500">Source</p>
+              <p className="text-2xl font-black font-mono text-[#E10600]">F1.COM</p>
             </div>
           </div>
         </header>
@@ -138,9 +151,6 @@ function VideoPage() {
                     src={featuredVideo.thumbnail}
                     alt={featuredVideo.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90"
-                    onError={(e) => {
-                      e.currentTarget.src = "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?q=80&w=1000&auto=format&fit=crop";
-                    }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/30 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-zinc-950" />
                   
@@ -218,9 +228,6 @@ function VideoPage() {
                     src={vid.thumbnail}
                     alt={vid.title}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-85"
-                    onError={(e) => {
-                      e.currentTarget.src = "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?q=80&w=1000&auto=format&fit=crop";
-                    }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent opacity-90" />
                   

@@ -14,7 +14,7 @@ const F1_2026_DRIVERS = [
     cardBg: "bg-[#00c4a4]",
     borderColor: "border-[#00c4a4]/60",
     accentColor: "from-[#00c4a4] to-teal-300",
-    points: 242,
+    points: 427,
     image:
       "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/mercedes/andant01/2026mercedesandant01right.webp",
   },
@@ -28,7 +28,7 @@ const F1_2026_DRIVERS = [
     cardBg: "bg-[#00c4a4]",
     borderColor: "border-[#00c4a4]/60",
     accentColor: "from-[#00c4a4] to-teal-300",
-    points: 183,
+    points: 282,
     image:
       "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/mercedes/georus01/2026mercedesgeorus01right.webp",
   },
@@ -42,7 +42,7 @@ const F1_2026_DRIVERS = [
     cardBg: "bg-[#d0001a]",
     borderColor: "border-[#d0001a]/60",
     accentColor: "from-[#d0001a] to-red-400",
-    points: 183,
+    points: 275,
     image:
       "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/ferrari/lewham01/2026ferrarilewham01right.webp",
   },
@@ -56,7 +56,7 @@ const F1_2026_DRIVERS = [
     cardBg: "bg-[#ff7a00]",
     borderColor: "border-[#ff7a00]/60",
     accentColor: "from-[#ff7a00] to-amber-400",
-    points: 159,
+    points: 274,
     image:
       "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/mclaren/lannor01/2026mclarenlannor01right.webp",
   },
@@ -70,7 +70,7 @@ const F1_2026_DRIVERS = [
     cardBg: "bg-[#d0001a]",
     borderColor: "border-[#d0001a]/60",
     accentColor: "from-[#d0001a] to-red-400",
-    points: 155,
+    points: 256,
     image:
       "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/ferrari/chalec01/2026ferrarichalec01right.webp",
   },
@@ -84,7 +84,7 @@ const F1_2026_DRIVERS = [
     cardBg: "bg-[#1848cc]",
     borderColor: "border-[#1848cc]/60",
     accentColor: "from-[#1848cc] to-blue-400",
-    points: 112,
+    points: 316,
     image:
       "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/redbullracing/maxver01/2026redbullracingmaxver01right.webp",
   },
@@ -98,7 +98,7 @@ const F1_2026_DRIVERS = [
     cardBg: "bg-[#ff7a00]",
     borderColor: "border-[#ff7a00]/60",
     accentColor: "from-[#ff7a00] to-amber-400",
-    points: 104,
+    points: 182,
     image:
       "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/mclaren/oscpia01/2026mclarenoscpia01right.webp",
   },
@@ -112,7 +112,7 @@ const F1_2026_DRIVERS = [
     cardBg: "bg-[#1848cc]",
     borderColor: "border-[#1848cc]/60",
     accentColor: "from-[#1848cc] to-blue-400",
-    points: 68,
+    points: 126,
     image:
       "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/redbullracing/isahad01/2026redbullracingisahad01right.webp",
   },
@@ -122,13 +122,13 @@ const F1_2026_DRIVERS = [
     name: "Liam Lawson",
     country: "New Zealand",
     flag: "🇳🇿",
-    team: "Red Bull Racing",
+    team: "Racing Bulls",
     cardBg: "bg-[#1848cc]",
     borderColor: "border-[#1848cc]/60",
     accentColor: "from-[#1848cc] to-blue-400",
-    points: 49,
+    points: 91,
     image:
-      "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/redbullracing/lialaw01/2026redbullracinglialaw01right.webp",
+      "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/racingbulls/lialaw01/2026racingbullslialaw01right.webp",
   },
   {
     number: "10",
@@ -140,7 +140,7 @@ const F1_2026_DRIVERS = [
     cardBg: "bg-[#0092d0]",
     borderColor: "border-[#0092d0]/60",
     accentColor: "from-[#0092d0] to-pink-400",
-    points: 44,
+    points: 52,
     image:
       "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/alpine/piegas01/2026alpinepiegas01right.webp",
   },
@@ -154,7 +154,7 @@ const F1_2026_DRIVERS = [
     cardBg: "bg-[#356cee]",
     borderColor: "border-[#356cee]/60",
     accentColor: "from-[#356cee] to-sky-300",
-    points: 23,
+    points: 38,
     image:
       "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/racingbulls/arvlin01/2026racingbullsarvlin01right.webp",
   },
@@ -168,7 +168,7 @@ const F1_2026_DRIVERS = [
     cardBg: "bg-[#0092d0]",
     borderColor: "border-[#0092d0]/60",
     accentColor: "from-[#0092d0] to-pink-400",
-    points: 19,
+    points: 35,
     image:
       "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/alpine/fracol01/2026alpinefracol01right.webp",
   },
@@ -182,7 +182,7 @@ const F1_2026_DRIVERS = [
     cardBg: "bg-[#a2a8ad]",
     borderColor: "border-[#a2a8ad]/60",
     accentColor: "from-[#a2a8ad] to-zinc-200",
-    points: 18,
+    points: 23,
     image:
       "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/haasf1team/olibea01/2026haasf1teamolibea01right.webp",
   },
@@ -196,7 +196,7 @@ const F1_2026_DRIVERS = [
     cardBg: "bg-[#f20500]",
     borderColor: "border-[#f20500]/60",
     accentColor: "from-[#f20500] to-orange-500",
-    points: 10,
+    points: 15,
     image:
       "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/audi/gabbor01/2026audigabbor01right.webp",
   },
@@ -210,7 +210,7 @@ const F1_2026_DRIVERS = [
     cardBg: "bg-[#f20500]",
     borderColor: "border-[#f20500]/60",
     accentColor: "from-[#f20500] to-orange-500",
-    points: 6,
+    points: 14,
     image:
       "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/audi/nichul01/2026audinichul01right.webp",
   },
@@ -224,7 +224,7 @@ const F1_2026_DRIVERS = [
     cardBg: "bg-[#1065f0]",
     borderColor: "border-[#1065f0]/60",
     accentColor: "from-[#1065f0] to-blue-300",
-    points: 6,
+    points: 11,
     image:
       "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/williams/carsai01/2026williamscarsai01right.webp",
   },
@@ -252,7 +252,7 @@ const F1_2026_DRIVERS = [
     cardBg: "bg-[#a2a8ad]",
     borderColor: "border-[#a2a8ad]/60",
     accentColor: "from-[#a2a8ad] to-zinc-200",
-    points: 3,
+    points: 7,
     image:
       "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/haasf1team/estoco01/2026haasf1teamestoco01right.webp",
   },
@@ -266,7 +266,7 @@ const F1_2026_DRIVERS = [
     cardBg: "bg-[#20966e]",
     borderColor: "border-[#20966e]/60",
     accentColor: "from-[#20966e] to-emerald-300",
-    points: 3,
+    points: 7,
     image:
       "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/astonmartin/feralo01/2026astonmartinferalo01right.webp",
   },
@@ -280,7 +280,7 @@ const F1_2026_DRIVERS = [
     cardBg: "bg-[#356cee]",
     borderColor: "border-[#356cee]/60",
     accentColor: "from-[#356cee] to-sky-300",
-    points: 0,
+    points: 1,
     image:
       "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/racingbulls/yuktsu01/2026racingbullsyuktsu01right.webp",
   },
@@ -326,7 +326,37 @@ const F1_2026_DRIVERS = [
     image:
       "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/cadillac/serper01/2026cadillacserper01right.webp",
   },
+  {
+    number: "—",
+    code: "HIR",
+    name: "Ryo Hirakawa",
+    country: "Japan",
+    flag: "🇯🇵",
+    team: "Haas F1 Team",
+    cardBg: "bg-[#a2a8ad]",
+    borderColor: "border-[#a2a8ad]/60",
+    accentColor: "from-[#a2a8ad] to-zinc-200",
+    points: 1,
+    image:
+      "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/haasf1team/ryohir01/2026haasf1teamryohir01right.webp",
+  },
+  {
+    number: "—",
+    code: "CAM",
+    name: "Rafael Câmara",
+    country: "Brazil",
+    flag: "🇧🇷",
+    team: "Haas F1 Team",
+    cardBg: "bg-[#a2a8ad]",
+    borderColor: "border-[#a2a8ad]/60",
+    accentColor: "from-[#a2a8ad] to-zinc-200",
+    points: 0,
+    image:
+      "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/haasf1team/rafcam01/2026haasf1teamrafcam01right.webp",
+  },
 ];
+
+F1_2026_DRIVERS.sort((first, second) => second.points - first.points);
 
 const maxPoints = Math.max(...F1_2026_DRIVERS.map((d) => d.points));
 
@@ -360,6 +390,17 @@ function DriversPage() {
               </span>{" "}
               CHAMPIONSHIP
             </h1>
+            <p className="mt-3 text-xs font-mono text-zinc-500">
+              Standings through Qatar GP · Verified 02 Dec 2026 ·{" "}
+              <a
+                href="https://www.formula1.com/en/results/2026/drivers"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-zinc-300 underline underline-offset-2 hover:text-white"
+              >
+                Official F1 results
+              </a>
+            </p>
           </div>
           <div className="bg-zinc-900/60 backdrop-blur-md border border-zinc-800 p-4 rounded-2xl flex items-center gap-6 justify-around sm:justify-end">
             <div>
