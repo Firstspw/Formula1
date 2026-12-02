@@ -4,8 +4,7 @@ import { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import withAuth from "@/components/withAuth";
 import Swal from "sweetalert2";
-
-const API_URL = "https://api.itdev.cmtc.ac.th/users";
+import { USER_API_URL } from "@/lib/api";
 
 function FormEdit() {
   const params = useParams();
@@ -17,8 +16,7 @@ function FormEdit() {
   const [isSaving, setIsSaving] = useState(false);
   const [isAuth, setIsAuth] = useState(false);
   const [form, setForm] = useState({
-    txt_firstname: "",
-    txt_lastname: "",
+    txt_name: "",
     txt_username: "",
     txt_password: "",
   });
@@ -45,30 +43,23 @@ function FormEdit() {
 
     setIsAuth(true);
     if (id) {
-      fetchUser(token);
+      fetchUser();
     }
   }, [id, router]);
 
   // 2. ดึงข้อมูลสมาชิกตาม ID
-  const fetchUser = async (token) => {
-    const authToken = token || localStorage.getItem("token");
+  const fetchUser = async () => {
     setIsLoading(true);
     setIsError(false);
 
     try {
-      const response = await fetch(`${API_URL}/${id}`, {
-        headers: {
-          Authorization: `Bearer ${authToken}`,
-          "Content-Type": "application/json",
-        },
-      });
+      const response = await fetch(`${USER_API_URL}/${id}`);
 
       if (!response.ok) throw new Error(`Status ${response.status}`);
       const data = await response.json();
 
       setForm({
-        txt_firstname: data.firstname ?? "",
-        txt_lastname: data.lastname ?? "",
+        txt_name: data.name ?? "",
         txt_username: data.username ?? "",
         txt_password: "", // ไม่นำรหัสผ่านเดิมมาแสดง
       });
@@ -96,24 +87,12 @@ function FormEdit() {
 
   // 3. ตรวจสอบความถูกต้องของฟอร์ม
   const validateForm = () => {
-    if (!form.txt_firstname.trim()) {
+    if (!form.txt_name.trim()) {
       Swal.fire({
         background: "#09090b",
         color: "#ffffff",
         icon: "warning",
         title: "กรุณาระบุชื่อ",
-        confirmButtonColor: "#amber-500",
-        confirmButtonText: "ตกลง",
-      });
-      return false;
-    }
-
-    if (!form.txt_lastname.trim()) {
-      Swal.fire({
-        background: "#09090b",
-        color: "#ffffff",
-        icon: "warning",
-        title: "กรุณาระบุนามสกุล",
         confirmButtonColor: "#amber-500",
         confirmButtonText: "ตกลง",
       });
@@ -140,14 +119,11 @@ function FormEdit() {
     e.preventDefault();
     if (!validateForm()) return;
 
-    const token = localStorage.getItem("token");
-
     try {
       setIsSaving(true);
 
       const payload = {
-        firstname: form.txt_firstname.trim(),
-        lastname: form.txt_lastname.trim(),
+        name: form.txt_name.trim(),
         username: form.txt_username.trim(),
       };
 
@@ -155,10 +131,9 @@ function FormEdit() {
         payload.password = form.txt_password;
       }
 
-      const response = await fetch(`${API_URL}/${id}`, {
+      const response = await fetch(`${USER_API_URL}/${id}`, {
         method: "PUT",
         headers: {
-          Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify(payload),
@@ -286,28 +261,14 @@ function FormEdit() {
           <form onSubmit={handleUpdate} className="p-6 space-y-4">
             <div>
               <label className="block text-xs font-mono text-zinc-400 uppercase mb-1">
-                ชื่อ (Firstname)
+                ชื่อ (Name)
               </label>
               <input
                 type="text"
-                name="txt_firstname"
-                value={form.txt_firstname}
+                name="txt_name"
+                value={form.txt_name}
                 onChange={handleChange}
                 placeholder="กรอกชื่อ"
-                className="w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950/70 text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all font-medium text-sm"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-mono text-zinc-400 uppercase mb-1">
-                นามสกุล (Lastname)
-              </label>
-              <input
-                type="text"
-                name="txt_lastname"
-                value={form.txt_lastname}
-                onChange={handleChange}
-                placeholder="กรอกนามสกุล"
                 className="w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950/70 text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all font-medium text-sm"
               />
             </div>

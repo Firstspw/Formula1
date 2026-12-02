@@ -4,9 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Swal from "sweetalert2";
 import Navigation from "@/components/navigation";
-
-// อัปเดต URL เป็น MockAPI
-const MOCK_API_URL = "https://6a7e6ea23183f5fd884a12df.mockapi.io/login";
+import { USER_API_URL } from "@/lib/api";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -18,6 +16,7 @@ export default function LoginPage() {
 
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [lastStatus, setLastStatus] = useState(null); // เก็บ Status Code ล่าสุด
 
   const handleChange = (e) => {
     setForm({
@@ -28,17 +27,37 @@ export default function LoginPage() {
 
   const handleLogin = async (e) => {
     e.preventDefault();
+    setLastStatus(null);
+
+    const swalConfig = {
+      background: "#09090b",
+      color: "#ffffff",
+      confirmButtonColor: "#E10600",
+    };
 
     try {
       setIsLoading(true);
 
-      const response = await fetch(MOCK_API_URL, {
+      const response = await fetch(USER_API_URL, {
         method: "GET",
-        headers: { "Content-Type": "application/json" },
       });
 
+      const statusCode = response.status;
+      setLastStatus(statusCode);
+
       if (!response.ok) {
-        throw new Error("Failed to fetch server data");
+        await Swal.fire({
+          ...swalConfig,
+          icon: "error",
+          title: `SERVER ERROR (HTTP ${statusCode})`,
+          html: `
+            <p class="text-sm font-mono text-zinc-300">
+              เซิร์ฟเวอร์ตอบกลับผิดพลาด: <b class="text-[#E10600]">${statusCode} ${response.statusText || ""}</b>
+            </p>
+          `,
+          confirmButtonText: "ตกลง",
+        });
+        return;
       }
 
       const users = await response.json();
@@ -46,29 +65,29 @@ export default function LoginPage() {
       const userFound = users.find(
         (u) =>
           (u.username === form.txt_username || u.txt_username === form.txt_username) &&
-          (u.password === form.txt_password || u.txt_password === form.txt_password)
+          (String(u.password) === form.txt_password || String(u.txt_password) === form.txt_password)
       );
 
-      const swalConfig = {
-        background: "#09090b",
-        color: "#ffffff",
-        confirmButtonColor: "#E10600",
-      };
-
       if (userFound) {
+        setLastStatus(200);
         localStorage.setItem("token", "f1_driver_mock_token_" + Date.now());
         localStorage.setItem("user", JSON.stringify(userFound));
 
         await Swal.fire({
           ...swalConfig,
           icon: "success",
-          title: "AUTHENTICATION PASSED",
+          title: `AUTHENTICATION PASSED (HTTP ${statusCode})`,
           html: `
             <div class="flex flex-col items-center gap-3 my-2">
+              <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/40">
+                STATUS CODE: ${statusCode} OK
+              </span>
               <div class="w-16 h-16 border-4 border-dashed border-[#E10600] rounded-full animate-spin flex items-center justify-center">
                 <span class="text-2xl">🏎️</span>
               </div>
-              <p class="text-sm font-mono text-zinc-300">ยินดีต้อนรับนักแข่ง <b class="text-[#E10600]">${userFound.name || userFound.username || form.txt_username}</b> เข้าสู่สนาม</p>
+              <p class="text-sm font-mono text-zinc-300">
+                ยินดีต้อนรับนักแข่ง <b class="text-[#E10600]">${userFound.name || userFound.username || form.txt_username}</b> เข้าสู่สนาม
+              </p>
             </div>
           `,
           timer: 1800,
@@ -77,23 +96,41 @@ export default function LoginPage() {
 
         router.push("/");
       } else {
+        setLastStatus(401);
         await Swal.fire({
           ...swalConfig,
           icon: "error",
-          title: "ACCESS DENIED",
-          text: "Username หรือ Password ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง",
+          title: "ACCESS DENIED (HTTP 401)",
+          html: `
+            <div class="space-y-2">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold bg-red-500/15 text-red-400 border border-red-500/40">
+                API STATUS: ${statusCode} | AUTH STATUS: 401 UNAUTHORIZED
+              </span>
+              <p class="text-sm font-mono text-zinc-300">
+                Username หรือ Password ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง
+              </p>
+            </div>
+          `,
           confirmButtonText: "ลองใหม่",
         });
       }
     } catch (error) {
+      setLastStatus(0);
       await Swal.fire({
-        background: "#09090b",
-        color: "#ffffff",
+        ...swalConfig,
         icon: "warning",
-        title: "CONNECTION TIMEOUT",
-        text: "ไม่สามารถเชื่อมต่อกับ server ได้ กรุณาตรวจสอบอินเทอร์เน็ต",
+        title: "CONNECTION TIMEOUT (NETWORK ERROR)",
+        html: `
+          <div class="space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/40">
+              STATUS CODE: N/A (FAILED TO FETCH)
+            </span>
+            <p class="text-sm font-mono text-zinc-300">
+              ไม่สามารถเชื่อมต่อกับ server ได้ กรุณาตรวจสอบอินเทอร์เน็ต
+            </p>
+          </div>
+        `,
         confirmButtonText: "ตกลง",
-        confirmButtonColor: "#E10600",
       });
     } finally {
       setIsLoading(false);
@@ -114,7 +151,7 @@ export default function LoginPage() {
           {/* สามารถเปลี่ยนเป็นไฟล์ Video MP4 F1 ของตนเองได้ */}
           <source
             src="https://assets.mixkit.co/videos/preview/mixkit-formula-1-race-car-on-a-track-40879-large.mp4"
-            type="videos/mp4"
+            type="video/mp4"
           />
         </video>
         {/* Dark Vignette Overlay */}
@@ -126,7 +163,6 @@ export default function LoginPage() {
 
       <main className="flex-1 flex items-center justify-center py-12 px-4 relative z-10">
         <div className="w-full max-w-md bg-zinc-900/80 border border-zinc-800 hover:border-red-600/60 rounded-3xl shadow-[0_0_60px_rgba(225,6,0,0.2)] backdrop-blur-2xl overflow-hidden transition-all duration-500 group">
-          
           {/* Top Neon Racing Stripe */}
           <div className="h-1.5 w-full bg-gradient-to-r from-red-600 via-amber-500 to-red-600 shadow-[0_0_15px_#E10600]" />
 
@@ -142,6 +178,22 @@ export default function LoginPage() {
             <p className="text-xs font-mono text-zinc-400 mt-1">
               ระบุ Username และ Password เพื่อเข้าสู่ระบบผู้ใช้งาน
             </p>
+
+            {/* แสดง Status Code ล่าสุดบนการ์ด */}
+            {lastStatus !== null && (
+              <div className="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-zinc-950/90 border border-zinc-800 text-[11px] font-mono">
+                <span className="text-zinc-400">LAST HTTP STATUS:</span>
+                <span
+                  className={
+                    lastStatus === 200
+                      ? "text-emerald-400 font-bold"
+                      : "text-[#E10600] font-bold"
+                  }
+                >
+                  {lastStatus === 0 ? "NETWORK ERROR" : lastStatus}
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Login Form */}

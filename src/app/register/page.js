@@ -4,8 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Swal from "sweetalert2";
 import Navigation from "@/components/navigation";
-
-const MOCK_API_URL = "https://6a7e6ea23183f5fd884a12df.mockapi.io/login";
+import { USER_API_URL } from "@/lib/api";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -19,6 +18,7 @@ export default function RegisterPage() {
 
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [lastStatus, setLastStatus] = useState(null); // เก็บ HTTP Status Code ล่าสุด
 
   const handleChange = (e) => {
     setForm({
@@ -29,6 +29,7 @@ export default function RegisterPage() {
 
   const handleRegister = async (e) => {
     e.preventDefault();
+    setLastStatus(null);
 
     const swalConfig = {
       background: "#09090b",
@@ -37,11 +38,21 @@ export default function RegisterPage() {
     };
 
     if (form.password !== form.confirmPassword) {
+      setLastStatus(400);
       await Swal.fire({
         ...swalConfig,
         icon: "warning",
-        title: "PASSWORD MISMATCH",
-        text: "รหัสผ่านยืนยันไม่ตรงกับรหัสผ่าน กรุณาตรวจสอบอีกครั้ง",
+        title: "PASSWORD MISMATCH (HTTP 400)",
+        html: `
+          <div class="space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/40">
+              CLIENT VALIDATION: 400 BAD REQUEST
+            </span>
+            <p class="text-sm font-mono text-zinc-300">
+              รหัสผ่านยืนยันไม่ตรงกับรหัสผ่าน กรุณาตรวจสอบอีกครั้ง
+            </p>
+          </div>
+        `,
         confirmButtonText: "แก้ไข",
       });
       return;
@@ -50,7 +61,7 @@ export default function RegisterPage() {
     try {
       setIsLoading(true);
 
-      const response = await fetch(MOCK_API_URL, {
+      const response = await fetch(USER_API_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -59,21 +70,28 @@ export default function RegisterPage() {
           name: form.name,
           username: form.username,
           password: form.password,
-          createdAt: new Date().toISOString(),
         }),
       });
+
+      const statusCode = response.status;
+      setLastStatus(statusCode);
 
       if (response.ok) {
         await Swal.fire({
           ...swalConfig,
           icon: "success",
-          title: "REGISTRATION COMPLETE",
+          title: `REGISTRATION COMPLETE (HTTP ${statusCode})`,
           html: `
             <div class="flex flex-col items-center gap-3 my-2">
+              <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/40">
+                STATUS CODE: ${statusCode} ${statusCode === 201 ? "CREATED" : "OK"}
+              </span>
               <div class="w-16 h-16 border-4 border-dashed border-[#E10600] rounded-full animate-spin flex items-center justify-center">
                 <span class="text-2xl">🏎️</span>
               </div>
-              <p class="text-sm font-mono text-zinc-300">ต้อนรับนักแข่งใหม่ <b class="text-[#E10600]">${form.name || form.username}</b> ลงสู่สนาม!</p>
+              <p class="text-sm font-mono text-zinc-300">
+                ต้อนรับนักแข่งใหม่ <b class="text-[#E10600]">${form.name || form.username}</b> ลงสู่สนาม!
+              </p>
             </div>
           `,
           timer: 1800,
@@ -85,16 +103,37 @@ export default function RegisterPage() {
         await Swal.fire({
           ...swalConfig,
           icon: "error",
-          title: "REGISTRATION FAILED",
-          text: "ไม่สามารถลงทะเบียนได้ กรุณาลองใหม่อีกครั้ง",
+          title: `REGISTRATION FAILED (HTTP 500)`,
+          html: `
+            <div class="space-y-2">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold bg-red-500/15 text-red-400 border border-red-500/40">
+                STATUS CODE: 500 ${response.statusText || ""}
+              </span>
+              <p class="text-sm font-mono text-zinc-300">
+                ไม่สามารถลงทะเบียนได้ กรุณาลองใหม่อีกครั้ง
+              </p>
+            </div>
+          `,
+          confirmButtonText: "ตกลง",
         });
       }
     } catch (error) {
+      setLastStatus(0);
       await Swal.fire({
         ...swalConfig,
         icon: "warning",
-        title: "CONNECTION ERROR",
-        text: "เกิดข้อผิดพลาดในการเชื่อมต่อกับ MockAPI",
+        title: "CONNECTION ERROR (NETWORK ERROR)",
+        html: `
+          <div class="space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/40">
+              STATUS CODE: N/A (FAILED TO FETCH)
+            </span>
+            <p class="text-sm font-mono text-zinc-300">
+              เกิดข้อผิดพลาดในการเชื่อมต่อกับ MockAPI
+            </p>
+          </div>
+        `,
+        confirmButtonText: "ตกลง",
       });
     } finally {
       setIsLoading(false);
@@ -126,7 +165,6 @@ export default function RegisterPage() {
 
       <main className="flex-1 flex items-center justify-center py-12 px-4 relative z-10">
         <div className="w-full max-w-lg bg-zinc-900/80 border border-zinc-800 hover:border-red-600/60 rounded-3xl shadow-[0_0_60px_rgba(225,6,0,0.2)] backdrop-blur-2xl overflow-hidden transition-all duration-500 group">
-          
           {/* Top Neon Racing Stripe */}
           <div className="h-1.5 w-full bg-gradient-to-r from-red-600 via-amber-500 to-red-600 shadow-[0_0_15px_#E10600]" />
 
@@ -142,6 +180,22 @@ export default function RegisterPage() {
             <p className="text-xs font-mono text-zinc-400 mt-1">
               สร้างบัญชีใหม่เพื่อเข้าสู่ระบบนิเวศข้อมูล F1 Race Hub
             </p>
+
+            {/* แสดง HTTP Status Code ล่าสุดบนการ์ด */}
+            {lastStatus !== null && (
+              <div className="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-zinc-950/90 border border-zinc-800 text-[11px] font-mono">
+                <span className="text-zinc-400">LAST HTTP STATUS:</span>
+                <span
+                  className={
+                    lastStatus >= 200 && lastStatus < 300
+                      ? "text-emerald-400 font-bold"
+                      : "text-[#E10600] font-bold"
+                  }
+                >
+                  {lastStatus === 0 ? "NETWORK ERROR" : lastStatus}
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Register Form */}

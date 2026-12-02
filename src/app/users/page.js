@@ -4,8 +4,7 @@ import { useState, useEffect } from "react";
 import Swal from "sweetalert2";
 import withAuth from "@/components/withAuth";
 import { useRouter } from "next/navigation";
-
-const API_URL = "https://6a7e6ea23183f5fd884a12df.mockapi.io/login";
+import { USER_API_URL } from "@/lib/api";
 
 function UsersPage() {
   const [users, setUsers] = useState([]);
@@ -36,21 +35,15 @@ function UsersPage() {
     }
 
     setIsAuth(true);
-    fetchUsers(token);
+    fetchUsers();
   }, [router]);
 
-  // 2. ดึงข้อมูลสมาชิก (แนบ Authorization Token)
-  const fetchUsers = async (authToken) => {
-    const token = authToken || localStorage.getItem("token");
+  // 2. ดึงข้อมูลสมาชิกจาก MockAPI
+  const fetchUsers = async () => {
     setIsLoading(true);
     setIsError(false);
     try {
-      const response = await fetch(API_URL, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-      });
+      const response = await fetch(USER_API_URL);
 
       if (!response.ok) throw new Error(`Status ${response.status}`);
       const data = await response.json();
@@ -72,7 +65,6 @@ function UsersPage() {
 
   // 3. ฟังก์ชันลบข้อมูล
   const handleDelete = async (id) => {
-    const token = localStorage.getItem("token");
     const user = users.find((u) => u.id === id);
 
     const result = await Swal.fire({
@@ -81,7 +73,7 @@ function UsersPage() {
       icon: "warning",
       title: "ยืนยันการลบข้อมูล",
       html: user
-        ? `ต้องการลบ <b>${user.firstname} ${user.lastname}</b> ใช่หรือไม่?<br><span style="color: #a1a1aa; font-size: 14px;">เมื่อลบแล้วจะไม่สามารถกู้คืนได้</span>`
+        ? `ต้องการลบ <b>${user.name}</b> ใช่หรือไม่?<br><span style="color: #a1a1aa; font-size: 14px;">เมื่อลบแล้วจะไม่สามารถกู้คืนได้</span>`
         : "เมื่อลบแล้วจะไม่สามารถกู้คืนได้",
       showCancelButton: true,
       confirmButtonText: "ลบเลย",
@@ -96,10 +88,9 @@ function UsersPage() {
     try {
       setDeletingId(id);
 
-      const response = await fetch(`${API_URL}/${id}`, {
+      const response = await fetch(`${USER_API_URL}/${id}`, {
         method: "DELETE",
         headers: {
-          Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
         },
       });
@@ -253,9 +244,7 @@ function UsersPage() {
                     <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest block mb-1">
                       USER #{index + 1}
                     </span>
-                    <p className="font-bold text-zinc-100">
-                      {user.firstname} {user.lastname}
-                    </p>
+                    <p className="font-bold text-zinc-100">{user.name}</p>
                     <p className="text-xs font-mono text-zinc-400 mt-0.5">@{user.username}</p>
                   </div>
                 </div>
